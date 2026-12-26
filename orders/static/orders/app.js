@@ -1024,15 +1024,7 @@
         '</p>' +
         (o.paymentGateway === 'cashfree' && o.paymentStatus !== 'Paid'
           ? '<div id="checkout-err" style="margin-top:0.55rem"></div>' +
-            '<p style="font-size:0.72rem;color:#66594f;margin-top:0.5rem">' +
-            esc(state.lang === 'ta' ? 'கீழே உள்ள உங்கள் UPI செயலியைத் தட்டி கட்டணத்தை முடிக்கவும்:' : 'Open your UPI app directly to complete payment:') +
-            '</p>' +
-            '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.45rem;margin-top:0.5rem">' +
-            '<button type="button" class="btn-primary btn-sm" data-cf-open-app="gpay" data-order-id="' + o.id + '">GPay</button>' +
-            '<button type="button" class="btn-primary btn-sm" data-cf-open-app="paytm" data-order-id="' + o.id + '">Paytm</button>' +
-            '<button type="button" class="btn-primary btn-sm" data-cf-open-app="phonepe" data-order-id="' + o.id + '">PhonePe</button>' +
-            '<button type="button" class="btn-primary btn-sm" data-cf-open-app="default" data-order-id="' + o.id + '">' + esc(state.lang === 'ta' ? 'மற்ற UPI' : 'Other UPI') + '</button>' +
-            '</div>' +
+            '<button type="button" class="btn-primary btn-sm" data-cf-pay="1" data-order-id="' + o.id + '" style="width:100%;margin-top:0.5rem">' + esc(state.lang === 'ta' ? 'UPI மூலம் செலுத்துக' : 'Pay with UPI') + '</button>' +
             '<button type="button" class="btn-outline btn-sm" id="cf-verify-btn" data-order-id="' + o.id + '" style="width:100%;margin-top:0.5rem">' + esc(state.lang === 'ta' ? 'கட்டண நிலையைச் சரிபார்' : 'Check Payment Status') + '</button>'
           : '') +
         '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem;margin-top:0.9rem">' +
@@ -1074,19 +1066,7 @@
       '<option value="cashfree_upi"' + (state.paymentMethod === 'cashfree_upi' ? ' selected' : '') + '>' + esc(state.lang === 'ta' ? 'ஆன்லைன் UPI செயலி (Cashfree — GPay / Paytm / PhonePe)' : 'Online UPI App (Cashfree — GPay / Paytm / PhonePe)') + '</option>' +
       '</select>' +
       (state.paymentMethod === 'cashfree_upi'
-        ? '<div class="notice-box" style="text-align:left">' +
-          '<p style="font-weight:600;margin-bottom:0.25rem">' + esc(state.lang === 'ta' ? 'நேரடி UPI செயலி கட்டணம் (QR இல்லை)' : 'Direct UPI App Payment (No QR)') + '</p>' +
-          '<p style="font-size:0.75rem;line-height:1.45;margin-bottom:0.55rem">' + esc(state.lang === 'ta' ? 'கீழே உள்ள செயலியைத் தேர்ந்தெடுக்கவும். QR குறியீடு இல்லாமல் நேரடியாக UPI செயலி திறக்கும்.' : 'Select your preferred app below. It opens directly in your UPI app without showing a QR code.') + '</p>' +
-          '<div style="display:flex;flex-wrap:wrap;gap:0.4rem">' +
-          [
-            { id: 'gpay', label: 'GPay' },
-            { id: 'paytm', label: 'Paytm' },
-            { id: 'phonepe', label: 'PhonePe' },
-            { id: 'default', label: state.lang === 'ta' ? 'மற்ற UPI' : 'Other UPI' },
-          ].map(function (appOpt) {
-            return '<button type="button" class="chip ' + (state.selectedUpiApp === appOpt.id ? 'active' : '') + '" data-upi-app="' + appOpt.id + '" style="font-size:0.72rem;padding:0.32rem 0.65rem">' + esc(appOpt.label) + '</button>';
-          }).join('') +
-          '</div></div>'
+        ? '<div class="notice-box" style="text-align:left"><p style="font-size:0.75rem">' + esc(state.lang === 'ta' ? 'Cashfree பாதுகாப்பான கட்டணப் பக்கத்தில் UPI மூலம் செலுத்தவும்.' : 'You will pay by UPI on the secure Cashfree page.') + '</p></div>'
         : '') +
       '<div id="checkout-err"></div></div>';
 
@@ -1541,6 +1521,51 @@
     return { launched: true, url: url };
   }
 
+  function loadCashfreeSdk() {
+    if (window.Cashfree) return Promise.resolve();
+    return new Promise(function (resolve, reject) {
+      var tag = document.createElement('script');
+      tag.src = 'https://sdk.cashfree.com/js/v3/cashfree.js';
+      tag.onload = resolve;
+      tag.onerror = function () {
+        tag.remove();
+        reject(new Error('Could not load Cashfree Checkout. Check your connection and try again.'));
+      };
+      document.head.appendChild(tag);
+    });
+  }
+
+  function openCashfreeCheckout(sess) {
+    return loadCashfreeSdk().then(function () {
+      var cashfree = window.Cashfree({ mode: sess.cashfreeEnv === 'production' ? 'production' : 'sandbox' });
+      return cashfree.checkout({ paymentSessionId: sess.paymentSessionId, redirectTarget: '_self' });
+    }).then(function (result) {
+      if (result && result.error) throw new Error(result.error.message || 'Unable to open Cashfree Checkout.');
+    });
+  }
+
+  function showCheckoutError(message) {
+    var box = document.getElementById('checkout-err');
+    if (box) box.innerHTML = '<div class="error-box">' + esc(message) + '</div>';
+  }
+
+  function handlePaymentReturn() {
+    var orderId = Number(new URLSearchParams(window.location.search).get('payment_order'));
+    if (!orderId) return;
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.hash);
+    api('/api/payments/cashfree/verify', {
+      method: 'POST',
+      body: JSON.stringify({ orderId: orderId }),
+    }).then(function (vr) {
+      state.lastConfirmedOrder = vr.order;
+      state.cartOpen = true;
+      renderCartDrawer();
+      showToast('#' + vr.order.id + (vr.verified ? ' — Payment verified' : ' — Payment not completed yet'));
+    }).catch(function (err) {
+      showToast(err.message);
+    });
+  }
+
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'visible') return;
     var ord = state.lastConfirmedOrder;
@@ -1818,34 +1843,17 @@
       return;
     }
 
-    if (el.hasAttribute('data-cf-open-app')) {
-      var appChoice = el.getAttribute('data-cf-open-app') || 'default';
+    if (el.hasAttribute('data-cf-pay')) {
       var retryId = Number(el.getAttribute('data-order-id'));
-      var rErrEl = document.getElementById('checkout-err');
-      if (rErrEl) rErrEl.innerHTML = '';
-      if (state.activeUpiLinks && pickUpiAppUrl(state.activeUpiLinks, appChoice)) {
-        var directRes = launchDirectUpiApp(state.activeUpiLinks, appChoice);
-        if (!directRes.launched && rErrEl && directRes.error) {
-          rErrEl.innerHTML = '<div class="error-box">' + esc(directRes.error) + '</div>';
-        }
-        return;
-      }
       el.disabled = true;
       api('/api/payments/cashfree/retry', {
         method: 'POST',
         body: JSON.stringify({ orderId: retryId }),
-      }).then(function (sess) {
+      }).then(openCashfreeCheckout).then(function () {
         el.disabled = false;
-        state.lastConfirmedOrder = sess.order || state.lastConfirmedOrder;
-        state.activeUpiLinks = sess.upiLinks || null;
-        var res = launchDirectUpiApp(sess.upiLinks, appChoice);
-        if (!res.launched) {
-          var eBox = document.getElementById('checkout-err');
-          if (eBox) eBox.innerHTML = '<div class="error-box">' + esc(sess.upiLinkError || res.error || 'Unable to open UPI app.') + '</div>';
-        }
       }).catch(function (err) {
         el.disabled = false;
-        if (rErrEl) rErrEl.innerHTML = '<div class="error-box">' + esc(err.message) + '</div>';
+        showCheckoutError(err.message);
       });
       return;
     }
@@ -1901,19 +1909,11 @@
           state.cart = [];
           state.cookingNote = '';
           state.lastConfirmedOrder = sess.order;
-          state.activeUpiLinks = sess.upiLinks || null;
           state.popupOrder = sess.order;
-          var launchRes = launchDirectUpiApp(sess.upiLinks, state.selectedUpiApp);
-          showToast(
-            launchRes.launched
-              ? '#' + sess.order.id + ' — Opening UPI app for payment'
-              : '#' + sess.order.id + ' — Order created; choose your UPI app to pay'
-          );
           render();
-          if (!launchRes.launched) {
-            var eBox = document.getElementById('checkout-err');
-            if (eBox) eBox.innerHTML = '<div class="error-box">' + esc(sess.upiLinkError || launchRes.error || 'Unable to launch UPI app.') + '</div>';
-          }
+          openCashfreeCheckout(sess).catch(function (err) {
+            showCheckoutError(err.message);
+          });
         }).catch(function (err) {
           el.disabled = false;
           if (errEl) errEl.innerHTML = '<div class="error-box">' + esc(err.message) + '</div>';
@@ -2371,4 +2371,5 @@
 
   document.documentElement.lang = state.lang;
   loadInitial();
+  handlePaymentReturn();
 })();
