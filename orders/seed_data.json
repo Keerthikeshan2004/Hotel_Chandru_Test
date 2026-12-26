@@ -1,0 +1,236 @@
+{
+  "serviceable_pincodes": [
+    "626112",
+    "626101",
+    "626105",
+    "626106",
+    "626107",
+    "626113",
+    "626114",
+    "626115",
+    "626116",
+    "626117",
+    "626118",
+    "626119",
+    "626120",
+    "626134",
+    "626135",
+    "626001",
+    "626002",
+    "626003"
+  ],
+  "addons": [
+    { "id": "extra-salna", "label": "Extra Salna", "labelTa": "கூடுதல் சால்னா", "price": 20 },
+    { "id": "raita", "label": "Cucumber Raita", "labelTa": "வெள்ளரி ராய்தா", "price": 25 },
+    { "id": "appalam", "label": "Crisp Appalam", "labelTa": "அப்பளம்", "price": 15 },
+    { "id": "filter-coffee", "label": "Filter Coffee", "labelTa": "பில்டர் காபி", "price": 30 }
+  ],
+  "sections": [
+    "Breakfast & Tiffin",
+    "Chapathi Variety",
+    "Parotta Variety",
+    "Starters",
+    "Biryani Specials",
+    "Madurai Specialties",
+    "South Indian Meals",
+    "Evening Snacks",
+    "Beverages"
+  ],
+  "dishes": [
+    {
+      "name": "Ghee Roast",
+      "category": "veg",
+      "menu_section": "Breakfast & Tiffin",
+      "price": 95,
+      "description": "Crisp golden dosa roasted in pure cow ghee, served with sambar and fresh chutneys.",
+      "image_url": "/static/orders/images/dish_ghee_masala_dosa_1797598134828.jpg",
+      "visual_motif": "dosa",
+      "is_special": 1
+    },
+    {
+      "name": "Idli Sambar (2 Pcs)",
+      "category": "veg",
+      "menu_section": "Breakfast & Tiffin",
+      "price": 50,
+      "description": "Two soft steamed rice cakes served hot with drumstick sambar and two chutneys.",
+      "image_url": "/static/orders/images/dish_idli_sambar_1797941900872.jpg",
+      "visual_motif": "idli",
+      "is_special": 0
+    },
+    {
+      "name": "Ghee Ven Pongal",
+      "category": "veg",
+      "menu_section": "Breakfast & Tiffin",
+      "price": 75,
+      "description": "Creamy rice and moong dal tempered with black pepper, cumin, cashews, and ghee.",
+      "image_url": "/static/orders/images/dish_ven_pongal_1797941901501.jpg",
+      "visual_motif": "pongal",
+      "is_special": 0
+    },
+    {
+      "name": "South Indian Veg Meals",
+      "category": "veg",
+      "menu_section": "South Indian Meals",
+      "price": 140,
+      "description": "Traditional banana-leaf meal with steamed rice, sambar, rasam, poriyal, kootu, and curd.",
+      "image_url": "/static/orders/images/dish_south_indian_meals_1797598134901.jpg",
+      "visual_motif": "meals",
+      "is_special": 1
+    },
+    {
+      "name": "Paneer Butter Masala",
+      "category": "veg",
+      "menu_section": "Starters",
+      "price": 185,
+      "description": "Soft cottage cheese cubes simmered in a rich velvety tomato-cashew gravy.",
+      "image_url": "/static/orders/images/dish_paneer_masala_1797941902632.jpg",
+      "visual_motif": "curry",
+      "is_special": 0
+    },
+    {
+      "name": "Wheat Chapathi (2 Pcs)",
+      "category": "veg",
+      "menu_section": "Chapathi Variety",
+      "price": 65,
+      "description": "Soft freshly puffed whole-wheat chapathis lightly brushed with ghee and veg kurma.",
+      "image_url": "/static/orders/images/dish_wheat_chapathi_1797941900842.jpg",
+      "visual_motif": "parotta",
+      "is_special": 0
+    },
+    {
+      "name": "Madurai Parotta (2 Pcs)",
+      "category": "veg",
+      "menu_section": "Parotta Variety",
+      "price": 70,
+      "description": "Flaky golden multi-layered Madurai parottas served with hot spiced salna.",
+      "image_url": "/static/orders/images/dish_madurai_parotta_1797941933256.jpg",
+      "visual_motif": "parotta",
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Kothu Parotta",
+      "category": "non-veg",
+      "menu_section": "Parotta Variety",
+      "price": 260,
+      "description": "Minced flaky parotta tossed on the griddle with mutton masala, egg, and curry leaves.",
+      "image_url": "/static/orders/images/dish_mutton_kothu_1797941901757.jpg",
+      "visual_motif": "parotta",
+      "is_special": 1
+    },
+    {
+      "name": "Chicken Biryani",
+      "category": "non-veg",
+      "menu_section": "Biryani Specials",
+      "price": 215,
+      "description": "Fragrant Madurai seeraga samba chicken biryani served with cucumber raita and salna.",
+      "image_url": "/static/orders/images/dish_madurai_chicken_biryani_1797598134694.jpg",
+      "visual_motif": "biryani",
+      "is_special": 1
+    },
+    {
+      "name": "Mutton Biryani",
+      "category": "non-veg",
+      "menu_section": "Biryani Specials",
+      "price": 295,
+      "description": "Slow-cooked tender mutton seeraga samba biryani layered with fried shallots and mint.",
+      "image_url": "/static/orders/images/dish_mutton_biryani_1797941931690.jpg",
+      "visual_motif": "biryani",
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Chukka",
+      "category": "non-veg",
+      "menu_section": "Starters",
+      "price": 220,
+      "description": "Signature Chettinad pepper-roasted mutton bites slow-cooked with shallots and fennel.",
+      "image_url": "/static/orders/images/dish_chettinad_mutton_chukka_1797598136006.jpg",
+      "visual_motif": "chukka",
+      "is_special": 1
+    },
+    {
+      "name": "Chicken 65",
+      "category": "non-veg",
+      "menu_section": "Starters",
+      "price": 175,
+      "description": "Crisp ruby-spiced boneless chicken bites tossed with fried curry leaves and green chili.",
+      "image_url": "/static/orders/images/dish_chicken_65_1797941935070.jpg",
+      "visual_motif": "chukka",
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Kari Dosai",
+      "category": "non-veg",
+      "menu_section": "Madurai Specialties",
+      "price": 195,
+      "description": "Iconic thick Madurai dosai layered with egg glaze and spiced minced chicken masala.",
+      "image_url": "/static/orders/images/dish_kari_dosai_1797941934475.jpg",
+      "visual_motif": "dosa",
+      "is_special": 1
+    },
+    {
+      "name": "Medu Vada (2 Pcs)",
+      "category": "snacks",
+      "menu_section": "Evening Snacks",
+      "price": 55,
+      "description": "Golden crispy lentil doughnuts served hot with coconut chutney and sambar.",
+      "image_url": "/static/orders/images/dish_medu_vada_coffee_1797598136930.jpg",
+      "visual_motif": "vada",
+      "is_special": 0
+    },
+    {
+      "name": "Onion Bajji (4 Pcs)",
+      "category": "snacks",
+      "menu_section": "Evening Snacks",
+      "price": 60,
+      "description": "Crunchy sliced onion fritters spiced with fennel and served with chutney.",
+      "image_url": "/static/orders/images/dish_onion_bajji_1797941936198.jpg",
+      "visual_motif": "vada",
+      "is_special": 0
+    },
+    {
+      "name": "Kumbakonam Filter Coffee",
+      "category": "snacks",
+      "menu_section": "Beverages",
+      "price": 40,
+      "description": "Freshly brewed frothy decoction coffee served steaming in a traditional brass davara.",
+      "image_url": "/static/orders/images/dish_filter_coffee_1797941935919.jpg",
+      "visual_motif": "coffee",
+      "is_special": 0
+    }
+  ],
+  "combos": [
+    {
+      "title": "Madurai Royal Non-Veg Feast",
+      "description": "2× Chicken Biryani paired with Mutton Chukka and Chicken 65.",
+      "cover_dish_name": "Chicken Biryani",
+      "discount_amount": 40,
+      "items": [
+        { "dish_name": "Chicken Biryani", "quantity": 2 },
+        { "dish_name": "Mutton Chukka", "quantity": 1 },
+        { "dish_name": "Chicken 65", "quantity": 1 }
+      ]
+    },
+    {
+      "title": "Morning Tiffin & Coffee Combo",
+      "description": "Ghee Roast, Idli Sambar, and Kumbakonam Filter Coffee.",
+      "cover_dish_name": "Ghee Roast",
+      "discount_amount": 20,
+      "items": [
+        { "dish_name": "Ghee Roast", "quantity": 1 },
+        { "dish_name": "Idli Sambar (2 Pcs)", "quantity": 1 },
+        { "dish_name": "Kumbakonam Filter Coffee", "quantity": 1 }
+      ]
+    },
+    {
+      "title": "Parotta & Kari Dosai Dinner",
+      "description": "Mutton Kothu Parotta with Chicken Kari Dosai and Madurai Parotta.",
+      "cover_dish_name": "Mutton Kothu Parotta",
+      "discount_amount": 35,
+      "items": [
+        { "dish_name": "Mutton Kothu Parotta", "quantity": 1 },
+        { "dish_name": "Chicken Kari Dosai", "quantity": 1 },
+        { "dish_name": "Madurai Parotta (2 Pcs)", "quantity": 1 }
+      ]
+    }
+  ]
+}
